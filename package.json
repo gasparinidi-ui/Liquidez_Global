@@ -1,0 +1,9 @@
+{
+  "name": "global-liquidity-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static Global Liquidity Monitor dashboard.",
+  "scripts": {
+    "start": "python -m http.server 8000"
+  }
+}

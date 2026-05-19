@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Global Liquidity Monitor</title>
+  <meta name="description" content="Painel diário de liquidez global, bancos centrais, US Net Liquidity, Global M2 e ativos sensíveis." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">◎</div>
+        <div>
+          <h1>Global Liquidity Monitor</h1>
+          <p>Painel diário de liquidez global, bancos centrais e ativos sensíveis</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill dark" id="last-update">Atualizado: --</span>
+        <span class="pill">UTC-04 Campo Grande</span>
+        <button class="button" id="reload-btn">Atualizar dados</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-grid">
+      <article class="hero-card dark-card">
+        <div class="card-row">
+          <div>
+            <p class="muted-light">Indicador composto principal</p>
+            <h2>Global Liquidity Index</h2>
+          </div>
+          <span class="pill light" id="regime-pill">Risk-on moderado</span>
+        </div>
+        <div class="hero-stats">
+          <div><small>Valor atual</small><strong id="global-index">--</strong></div>
+          <div><small>30 dias</small><strong id="global-30d">--</strong></div>
+          <div><small>90 dias</small><strong id="global-90d">--</strong></div>
+        </div>
+        <p class="hero-note">Combina M2 global, balanços de bancos centrais, câmbio e liquidez líquida dos EUA.</p>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-icon">$</div>
+        <span class="trend up" id="us-net-change">--</span>
+        <p>US Net Liquidity</p>
+        <h3 id="us-net-liquidity">--</h3>
+        <small>Fed Assets - TGA - Reverse Repo</small>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-icon">₿</div>
+        <span class="trend up" id="btc-change">--</span>
+        <p>BTC sensível à liquidez</p>
+        <h3 id="btc-price">--</h3>
+        <small>Correlação visual com liquidez global.</small>
+      </article>
+    </section>
+
+    <section class="metric-grid" id="metric-grid"></section>
+
+    <nav class="tabs" aria-label="Seções do dashboard">
+      <button class="tab active" data-tab="overview">Visão geral</button>
+      <button class="tab" data-tab="us">US Liquidity</button>
+      <button class="tab" data-tab="central-banks">Bancos centrais</button>
+      <button class="tab" data-tab="m2">Global M2</button>
+      <button class="tab" data-tab="sources">Fontes</button>
+    </nav>
+
+    <section class="tab-panel active" id="overview">
+      <div class="content-grid wide-left">
+        <article class="panel">
+          <div class="panel-title-row">
+            <div>
+              <h2>Liquidez global vs BTC</h2>
+              <p>Índice composto, US Net Liquidity, Global M2 e BTC normalizados.</p>
+            </div>
+            <span class="pill">6 meses</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-overview"></canvas></div>
+        </article>
+
+        <article class="panel">
+          <h2>Leitura do dia</h2>
+          <div class="reading-list">
+            <div><strong>Liquidez</strong><p id="reading-liquidity">--</p></div>
+            <div><strong>Risco</strong><p id="reading-risk">--</p></div>
+            <div><strong>Alerta</strong><p id="reading-alert">--</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="us">
+      <div class="content-grid wide-left">
+        <article class="panel">
+          <h2>US Net Liquidity</h2>
+          <p>Fed Total Assets - Treasury General Account - Reverse Repo</p>
+          <div class="chart-wrap"><canvas id="chart-us-net"></canvas></div>
+        </article>
+        <article class="panel">
+          <h2>Componentes</h2>
+          <div class="component-list">
+            <div><span>Fed Assets</span><strong id="fed-assets">--</strong></div>
+            <div><span>TGA</span><strong id="tga">--</strong></div>
+            <div><span>Reverse Repo</span><strong id="rrp">--</strong></div>
+            <div class="dark-line"><span>Net Liquidity</span><strong id="net-liq-box">--</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="central-banks">
+      <div class="content-grid wide-left">
+        <article class="panel">
+          <h2>Balanço dos bancos centrais em USD</h2>
+          <p>Fed, ECB, BoJ, BoE, SNB e PBoC convertidos para dólar.</p>
+          <div class="chart-wrap"><canvas id="chart-cb"></canvas></div>
+        </article>
+        <article class="panel">
+          <h2>Resumo</h2>
+          <div class="big-number" id="cb-total">--</div>
+          <p>Balanço agregado dos bancos centrais monitorados.</p>
+          <div class="note-box"><strong>Leitura</strong><p id="cb-reading">--</p></div>
+        </article>
+      </div>
+      <article class="panel table-panel">
+        <h2>Tabela de bancos centrais</h2>
+        <div class="table-scroll">
+          <table id="central-banks-table">
+            <thead><tr><th>Banco central</th><th>Moeda</th><th>Valor local</th><th>Valor em USD</th><th>Frequência</th><th>Leitura</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="tab-panel" id="m2">
+      <article class="panel">
+        <h2>Global M2 em USD</h2>
+        <p>EUA, Zona do Euro, China e Japão convertidos para dólar.</p>
+        <div class="chart-wrap"><canvas id="chart-m2"></canvas></div>
+      </article>
+    </section>
+
+    <section class="tab-panel" id="sources">
+      <article class="panel table-panel">
+        <h2>Status das fontes gratuitas</h2>
+        <div class="table-scroll">
+          <table id="sources-table">
+            <thead><tr><th>Fonte</th><th>Dados usados</th><th>Status</th><th>Frequência</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="panel warning-panel">
+        <h2>Observação operacional</h2>
+        <p>O robô pode rodar diariamente, mas alguns dados são semanais ou mensais. Quando não houver dado novo, o site mantém o último valor confirmado e atualiza apenas o carimbo de checagem.</p>
+      </article>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel mini"><h3>Sinal de regime</h3><p>Classificação automática: Risk-on, neutro ou risk-off conforme liquidez, dólar e juros.</p></article>
+      <article class="panel mini"><h3>Histórico próprio</h3><p>Arquivos JSON diários acumulam histórico mesmo quando a fonte original limita consultas.</p></article>
+      <article class="panel mini"><h3>Atualização automática</h3><p>GitHub Actions executa o script uma vez por dia e publica o site estático.</p></article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Global Liquidity Monitor — protótipo estático com dados de exemplo. Substitua os JSONs por dados reais no script de atualização.</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

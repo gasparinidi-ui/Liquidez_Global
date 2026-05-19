@@ -1,0 +1,10 @@
+[
+  { "source": "FRED", "data": "Fed, M2 EUA, juros, spreads, RRP", "status": "OK", "frequency": "Diária/Semanal" },
+  { "source": "FiscalData", "data": "TGA / Daily Treasury Statement", "status": "OK", "frequency": "Diária" },
+  { "source": "ECB Data Portal", "data": "ECB, M2/M3, câmbio", "status": "OK", "frequency": "Diária/Semanal" },
+  { "source": "BoJ", "data": "BoJ assets, monetary base", "status": "OK", "frequency": "Mensal" },
+  { "source": "BoE", "data": "Balanço semanal", "status": "OK", "frequency": "Semanal" },
+  { "source": "SNB", "data": "Total assets", "status": "OK", "frequency": "Mensal" },
+  { "source": "Frankfurter", "data": "FX diário", "status": "OK", "frequency": "Diária" },
+  { "source": "CoinGecko/Binance", "data": "BTC spot", "status": "OK", "frequency": "Diária" }
+]

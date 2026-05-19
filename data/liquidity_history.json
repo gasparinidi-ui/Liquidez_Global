@@ -1,0 +1,32 @@
+{
+  "liquidity_series": [
+    { "date": "Jan", "global": 98, "us": 92, "m2": 101, "btc": 76 },
+    { "date": "Fev", "global": 101, "us": 96, "m2": 103, "btc": 82 },
+    { "date": "Mar", "global": 104, "us": 102, "m2": 105, "btc": 95 },
+    { "date": "Abr", "global": 103, "us": 99, "m2": 106, "btc": 91 },
+    { "date": "Mai", "global": 107, "us": 104, "m2": 108, "btc": 109 },
+    { "date": "Jun", "global": 111, "us": 109, "m2": 111, "btc": 123 }
+  ],
+  "net_liquidity_parts": [
+    { "date": "Seg", "fed": 7400, "tga": 790, "rrp": 420, "net": 6190 },
+    { "date": "Ter", "fed": 7405, "tga": 760, "rrp": 405, "net": 6240 },
+    { "date": "Qua", "fed": 7410, "tga": 730, "rrp": 395, "net": 6285 },
+    { "date": "Qui", "fed": 7418, "tga": 710, "rrp": 390, "net": 6318 },
+    { "date": "Sex", "fed": 7422, "tga": 690, "rrp": 380, "net": 6352 }
+  ],
+  "central_bank_series": [
+    { "bank": "Fed", "usd": 7.4 },
+    { "bank": "ECB", "usd": 7.0 },
+    { "bank": "BoJ", "usd": 4.9 },
+    { "bank": "BoE", "usd": 1.1 },
+    { "bank": "SNB", "usd": 0.9 },
+    { "bank": "PBoC", "usd": 6.2 }
+  ],
+  "m2_series": [
+    { "date": "Jan", "usa": 20.8, "euro": 16.2, "china": 43.1, "japan": 8.5 },
+    { "date": "Fev", "usa": 20.9, "euro": 16.4, "china": 43.6, "japan": 8.5 },
+    { "date": "Mar", "usa": 21.0, "euro": 16.5, "china": 44.1, "japan": 8.6 },
+    { "date": "Abr", "usa": 21.2, "euro": 16.6, "china": 44.4, "japan": 8.6 },
+    { "date": "Mai", "usa": 21.3, "euro": 16.7, "china": 44.9, "japan": 8.7 }
+  ]
+}

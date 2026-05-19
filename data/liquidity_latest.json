@@ -1,0 +1,46 @@
+{
+  "last_update": "19/05/2026 11:30",
+  "timezone": "America/Campo_Grande",
+  "regime": "Risk-on moderado",
+  "readings": {
+    "liquidity": "Expansão moderada no curto prazo, com melhora em US Net Liquidity.",
+    "risk": "Ambiente favorável para ativos de risco enquanto DXY e yields recuam.",
+    "alert": "Monitorar alta do TGA, pois pode drenar liquidez do sistema."
+  },
+  "summary": {
+    "global_index": "111.4",
+    "global_30d": "+2.8%",
+    "global_90d": "+6.1%",
+    "us_net_liquidity": "US$ 6.35 tri",
+    "us_net_change": "+1.7%",
+    "btc_price": "US$ 104,200",
+    "btc_change": "+6.4%",
+    "fed_assets": "US$ 7.42 tri",
+    "tga": "US$ 690 bi",
+    "reverse_repo": "US$ 380 bi",
+    "cb_total": "US$ 27.5 tri",
+    "cb_reading": "Expansão moderada puxada por Fed, PBoC e BoJ."
+  },
+  "indicators": [
+    { "name": "Global Liquidity Index", "value": "111.4", "change": "+2.8%", "trend": "up", "group": "Liquidez Global" },
+    { "name": "US Net Liquidity", "value": "US$ 6.35 tri", "change": "+1.7%", "trend": "up", "group": "EUA" },
+    { "name": "Fed Balance Sheet", "value": "US$ 7.42 tri", "change": "+0.3%", "trend": "up", "group": "EUA" },
+    { "name": "Treasury General Account", "value": "US$ 690 bi", "change": "-5.5%", "trend": "down", "group": "EUA" },
+    { "name": "Reverse Repo", "value": "US$ 380 bi", "change": "-4.8%", "trend": "down", "group": "EUA" },
+    { "name": "Global M2 em USD", "value": "US$ 91.6 tri", "change": "+1.2%", "trend": "up", "group": "M2 Global" },
+    { "name": "Global CB Balance Sheet", "value": "US$ 27.5 tri", "change": "+0.9%", "trend": "up", "group": "Bancos Centrais" },
+    { "name": "DXY", "value": "103.2", "change": "-0.6%", "trend": "down", "group": "Condições Financeiras" },
+    { "name": "US 10Y Yield", "value": "4.18%", "change": "-12 bps", "trend": "down", "group": "Condições Financeiras" },
+    { "name": "BTC", "value": "US$ 104,200", "change": "+6.4%", "trend": "up", "group": "Ativos Sensíveis" },
+    { "name": "S&P 500", "value": "5,910", "change": "+1.1%", "trend": "up", "group": "Ativos Sensíveis" },
+    { "name": "Gold", "value": "US$ 2,410", "change": "+0.8%", "trend": "up", "group": "Ativos Sensíveis" }
+  ],
+  "central_banks": [
+    { "bank": "Federal Reserve", "currency": "USD", "local_value": "7.42 tri", "usd_value": "7.42 tri", "frequency": "Semanal", "reading": "Expansão leve" },
+    { "bank": "European Central Bank", "currency": "EUR", "local_value": "6.45 tri", "usd_value": "7.00 tri", "frequency": "Semanal", "reading": "Estável" },
+    { "bank": "Bank of Japan", "currency": "JPY", "local_value": "755 tri", "usd_value": "4.90 tri", "frequency": "Mensal", "reading": "Expansão moderada" },
+    { "bank": "Bank of England", "currency": "GBP", "local_value": "0.86 tri", "usd_value": "1.10 tri", "frequency": "Semanal", "reading": "Contração leve" },
+    { "bank": "Swiss National Bank", "currency": "CHF", "local_value": "0.81 tri", "usd_value": "0.90 tri", "frequency": "Mensal", "reading": "Estável" },
+    { "bank": "PBoC", "currency": "CNY", "local_value": "44.9 tri", "usd_value": "6.20 tri", "frequency": "Mensal", "reading": "Expansão" }
+  ]
+}
