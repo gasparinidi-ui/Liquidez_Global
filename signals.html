@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sinais Macro — GLM</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="sidebar">
+  <div class="sb-logo"><div class="sb-logo-mark">GL</div><div class="sb-logo-text">Liquidity<span>Monitor</span></div></div>
+  <div class="sb-section">VISÃO GERAL</div>
+  <a href="index.html" class="sb-item">⬛ Dashboard</a>
+  <a href="global.html" class="sb-item">🌐 Liquidez Global</a>
+  <div class="sb-section">BANCOS CENTRAIS</div>
+  <a href="balancesheets.html" class="sb-item">🏛 Balanços (GLI)</a>
+  <a href="monetary.html" class="sb-item">💶 M2 Global (G4)</a>
+  <a href="regimes.html" class="sb-item">🎚 Regimes de Política</a>
+  <div class="sb-section">CONDIÇÕES FINANCEIRAS</div>
+  <a href="credit.html" class="sb-item">📊 Crédito & Spreads</a>
+  <a href="rates.html" class="sb-item">📈 Taxas & Yield Curve</a>
+  <div class="sb-section">MERCADO</div>
+  <a href="market.html" class="sb-item">💹 Ativos & Proxy</a>
+  <a href="signals.html" class="sb-item active">🔔 Sinais Macro <span class="sb-badge">3</span></a>
+  <div class="sb-section">SISTEMA</div>
+  <a href="sources.html" class="sb-item">🔗 Fontes & APIs</a>
+  <div class="sb-live"><div class="live-dot"></div><div class="live-info"><div class="live-status">Ao vivo</div><div class="live-ts" id="sidebar-ts">—</div></div></div>
+</nav>
+<main class="content">
+  <header class="topbar">
+    <div class="tb-left"><h1 class="page-title">Sinais Macro <span>— Alertas e Interpretações</span></h1></div>
+    <div class="tb-right"><div class="tb-ts" id="topbar-ts">—</div></div>
+  </header>
+  <!-- Summary row -->
+  <div class="three-col">
+    <div class="card accent-red"><div class="card-tag">BEARISH</div><div class="big-stat red" id="bear-count">2</div><div class="stat-detail">sinais de contração</div></div>
+    <div class="card accent-green"><div class="card-tag">BULLISH</div><div class="big-stat green" id="bull-count">2</div><div class="stat-detail">sinais de expansão</div></div>
+    <div class="card accent-amber"><div class="card-tag">NEUTRO</div><div class="big-stat amber" id="neu-count">1</div><div class="stat-detail">sinais ambíguos</div></div>
+  </div>
+  <!-- Full signals list -->
+  <div class="card">
+    <div class="card-header"><div class="card-title">Todos os Sinais de Liquidez</div></div>
+    <div id="signals-full"></div>
+  </div>
+  <footer class="footer">
+    <div class="footer-sources" id="footer-sources"></div>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/components.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+  initPage('sig');
+  renderSignalsFull('signals-full', SIGNALS_DATA);
+  renderFooterSources('footer-sources', SOURCES_DATA);
+  startClock(['sidebar-ts','topbar-ts']);
+</script>
+<script src="assets/data_loader.js"></script>
+</body>
+</html>

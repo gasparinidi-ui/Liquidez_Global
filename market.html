@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ativos & Proxy — GLM</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<nav class="sidebar">
+  <div class="sb-logo"><div class="sb-logo-mark">GL</div><div class="sb-logo-text">Liquidity<span>Monitor</span></div></div>
+  <div class="sb-section">VISÃO GERAL</div>
+  <a href="index.html" class="sb-item">⬛ Dashboard</a>
+  <a href="global.html" class="sb-item">🌐 Liquidez Global</a>
+  <div class="sb-section">BANCOS CENTRAIS</div>
+  <a href="balancesheets.html" class="sb-item">🏛 Balanços (GLI)</a>
+  <a href="monetary.html" class="sb-item">💶 M2 Global (G4)</a>
+  <a href="regimes.html" class="sb-item">🎚 Regimes de Política</a>
+  <div class="sb-section">CONDIÇÕES FINANCEIRAS</div>
+  <a href="credit.html" class="sb-item">📊 Crédito & Spreads</a>
+  <a href="rates.html" class="sb-item">📈 Taxas & Yield Curve</a>
+  <div class="sb-section">MERCADO</div>
+  <a href="market.html" class="sb-item active">💹 Ativos & Proxy</a>
+  <a href="signals.html" class="sb-item">🔔 Sinais Macro <span class="sb-badge">3</span></a>
+  <div class="sb-section">SISTEMA</div>
+  <a href="sources.html" class="sb-item">🔗 Fontes & APIs</a>
+  <div class="sb-live"><div class="live-dot"></div><div class="live-info"><div class="live-status">Ao vivo</div><div class="live-ts" id="sidebar-ts">—</div></div></div>
+</nav>
+<main class="content">
+  <header class="topbar">
+    <div class="tb-left"><h1 class="page-title">Ativos & Proxy <span>— Indicadores de Mercado</span></h1></div>
+    <div class="tb-right"><div class="tb-ts" id="topbar-ts">—</div></div>
+  </header>
+
+  <!-- Market KPIs -->
+  <div class="market-grid" id="market-grid"></div>
+
+  <!-- Gráficos lado a lado -->
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">DXY (Dólar) vs GLI</div>
+        <div class="card-sub">Yahoo Finance · DX=F · correlação inversa</div>
+      </div>
+      <div class="chart-wrap"><canvas id="dxy-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Ouro (XAU/USD) vs M2 Global</div>
+        <div class="card-sub">Yahoo Finance · GC=F · seguidor de longo prazo</div>
+      </div>
+      <div class="chart-wrap"><canvas id="gold-chart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">VIX — Volatilidade Implícita (S&P 500)</div>
+        <div class="card-sub">CBOE · Yahoo Finance · ^VIX · proxy de aversão a risco</div>
+      </div>
+      <div class="chart-wrap"><canvas id="vix-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Treasuries 10Y — Yield</div>
+        <div class="card-sub">US Treasury FiscalData · proxy de custo de capital global</div>
+      </div>
+      <div class="chart-wrap"><canvas id="t10y-chart"></canvas></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-sources" id="footer-sources"></div>
+    <div class="footer-note">Fontes: Yahoo Finance (yfinance) · US Treasury FiscalData · CBOE · FRED</div>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/components.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+  initPage('mkt');
+  renderMarketGrid('market-grid', MARKET_DATA);
+  renderMiniSparkline('dxy-chart', genSpark(104.2, -0.03, 52), '#448aff', true);
+  renderMiniSparkline('gold-chart', genSpark(3241, 0.08, 52), '#ffb300', true);
+  renderMiniSparkline('vix-chart', genSpark(18.4, -0.12, 52), '#f87171', true);
+  renderMiniSparkline('t10y-chart', genSpark(4.47, 0.04, 52), '#1de9b6', true);
+  renderFooterSources('footer-sources', SOURCES_DATA);
+  startClock(['sidebar-ts','topbar-ts']);
+</script>
+<script src="assets/data_loader.js"></script>
+</body>
+</html>

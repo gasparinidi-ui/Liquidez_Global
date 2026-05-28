@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M2 Global — GLM</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<nav class="sidebar">
+  <div class="sb-logo"><div class="sb-logo-mark">GL</div><div class="sb-logo-text">Liquidity<span>Monitor</span></div></div>
+  <div class="sb-section">VISÃO GERAL</div>
+  <a href="index.html" class="sb-item">⬛ Dashboard</a>
+  <a href="global.html" class="sb-item">🌐 Liquidez Global</a>
+  <div class="sb-section">BANCOS CENTRAIS</div>
+  <a href="balancesheets.html" class="sb-item">🏛 Balanços (GLI)</a>
+  <a href="monetary.html" class="sb-item active">💶 M2 Global (G4)</a>
+  <a href="regimes.html" class="sb-item">🎚 Regimes de Política</a>
+  <div class="sb-section">CONDIÇÕES FINANCEIRAS</div>
+  <a href="credit.html" class="sb-item">📊 Crédito & Spreads</a>
+  <a href="rates.html" class="sb-item">📈 Taxas & Yield Curve</a>
+  <div class="sb-section">MERCADO</div>
+  <a href="market.html" class="sb-item">💹 Ativos & Proxy</a>
+  <a href="signals.html" class="sb-item">🔔 Sinais Macro <span class="sb-badge">3</span></a>
+  <div class="sb-section">SISTEMA</div>
+  <a href="sources.html" class="sb-item">🔗 Fontes & APIs</a>
+  <div class="sb-live"><div class="live-dot"></div><div class="live-info"><div class="live-status">Ao vivo</div><div class="live-ts" id="sidebar-ts">—</div></div></div>
+</nav>
+<main class="content">
+  <header class="topbar">
+    <div class="tb-left"><h1 class="page-title">M2 Global <span>— Oferta Monetária G4 Agregada</span></h1></div>
+    <div class="tb-right"><div class="tb-ts" id="topbar-ts">—</div></div>
+  </header>
+
+  <!-- KPI row -->
+  <div class="four-col">
+    <div class="card accent-blue">
+      <div class="card-tag">M2 EUA (FRED WM2NS)</div>
+      <div class="big-stat blue">$21.5T</div>
+      <div class="hc-chg up">▲ +3.1% a/a</div>
+      <div class="stat-detail">Atualização: mensal · FRED</div>
+    </div>
+    <div class="card accent-purple">
+      <div class="card-tag">M2 CHINA (PBoC)</div>
+      <div class="big-stat purple">¥300T / $40.2T</div>
+      <div class="hc-chg up">▲ +7.2% a/a</div>
+      <div class="stat-detail">Maior M2 nominal do mundo</div>
+    </div>
+    <div class="card accent-teal">
+      <div class="card-tag">M3 EUROZONA (ECB)</div>
+      <div class="big-stat teal">€16.4T / $17.6T</div>
+      <div class="hc-chg up">▲ +2.3% a/a</div>
+      <div class="stat-detail">ECB usa M3 como referência</div>
+    </div>
+    <div class="card accent-amber">
+      <div class="card-tag">M2 JAPÃO (BoJ)</div>
+      <div class="big-stat amber">¥1,320T / $8.9T</div>
+      <div class="hc-chg dn">▼ -1.1% a/a (em USD)</div>
+      <div class="stat-detail">YEN fraco distorce valor em USD</div>
+    </div>
+  </div>
+
+  <!-- M2 Total + Gráfico -->
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">M2 Global G4 — Total Agregado</div>
+        <div class="card-sub">Convertido em USD · taxa de câmbio corrente</div>
+      </div>
+      <div style="text-align:center;padding:16px 0">
+        <div style="font-size:42px;font-weight:800;letter-spacing:-0.04em;color:var(--green)">$107.2T</div>
+        <div style="font-size:13px;color:var(--t2);margin-top:6px">▲ +4.1% a/a em USD &nbsp;|&nbsp; ▲ +3.8% sem efeito câmbio</div>
+      </div>
+      <div class="stack-bar large" id="m2-stack"></div>
+      <div id="m2-rows-detail"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">M2 por País — Crescimento a/a (%)</div>
+        <div class="tab-group">
+          <button class="tab active" onclick="switchTab(this,'USD')">Em USD</button>
+          <button class="tab" onclick="switchTab(this,'LOC')">Moeda local</button>
+        </div>
+      </div>
+      <div class="chart-wrap tall"><canvas id="m2-growth-chart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Explicação metodológica -->
+  <div class="card">
+    <div class="card-header"><div class="card-title">Metodologia — Como Calcular M2 Global</div></div>
+    <div class="methodology-grid">
+      <div class="method-step">
+        <div class="step-num">1</div>
+        <div class="step-title">Coletar M2 em moeda local</div>
+        <div class="step-desc">FRED (WM2NS) · ECB SDW (M3 zona euro) · PBoC (M2) · BoJ (M2). Frequência: mensal.</div>
+      </div>
+      <div class="method-step">
+        <div class="step-num">2</div>
+        <div class="step-title">Converter para USD</div>
+        <div class="step-desc">Multiplicar pelo câmbio do fim do período: EUR/USD, USD/JPY, USD/CNY. Usar Yahoo Finance ou ECB SDW para FX.</div>
+      </div>
+      <div class="method-step">
+        <div class="step-num">3</div>
+        <div class="step-title">Somar e ponderar</div>
+        <div class="step-desc">Somar os 4 valores em USD. Opcional: ponderar por PIB nominal (IMF WEO) para comparar contribuições relativas.</div>
+      </div>
+      <div class="method-step">
+        <div class="step-num">4</div>
+        <div class="step-title">Calcular variação a/a</div>
+        <div class="step-desc">Total atual ÷ total 12 meses atrás − 1. Disponibilizar versão com e sem efeito FX (câmbio fixo no período-base).</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-sources" id="footer-sources"></div>
+    <div class="footer-note">Fontes: FRED (WM2NS) · ECB SDW · PBoC Financial Statistics · BoJ Money Stock</div>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/components.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+  initPage('m2');
+  renderStackedBar('m2-stack', 'm2-rows-detail', M2_DATA, true);
+  renderBarChart('m2-growth-chart', M2_DATA.map(d=>d.name), M2_DATA.map(d=>parseFloat(d.yoy)), M2_DATA.map(d=>d.color));
+  renderFooterSources('footer-sources', SOURCES_DATA);
+  startClock(['sidebar-ts','topbar-ts']);
+</script>
+<script src="assets/data_loader.js"></script>
+</body>
+</html>

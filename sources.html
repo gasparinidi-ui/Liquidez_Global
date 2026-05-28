@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fontes & APIs — GLM</title><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<nav class="sidebar">
+  <div class="sb-logo"><div class="sb-logo-mark">GL</div><div class="sb-logo-text">Liquidity<span>Monitor</span></div></div>
+  <div class="sb-section">VISÃO GERAL</div>
+  <a href="index.html" class="sb-item">⬛ Dashboard</a>
+  <a href="global.html" class="sb-item">🌐 Liquidez Global</a>
+  <div class="sb-section">BANCOS CENTRAIS</div>
+  <a href="balancesheets.html" class="sb-item">🏛 Balanços (GLI)</a>
+  <a href="monetary.html" class="sb-item">💶 M2 Global (G4)</a>
+  <a href="regimes.html" class="sb-item">🎚 Regimes de Política</a>
+  <div class="sb-section">CONDIÇÕES FINANCEIRAS</div>
+  <a href="credit.html" class="sb-item">📊 Crédito & Spreads</a>
+  <a href="rates.html" class="sb-item">📈 Taxas & Yield Curve</a>
+  <div class="sb-section">MERCADO</div>
+  <a href="market.html" class="sb-item">💹 Ativos & Proxy</a>
+  <a href="signals.html" class="sb-item">🔔 Sinais Macro <span class="sb-badge">3</span></a>
+  <div class="sb-section">SISTEMA</div>
+  <a href="sources.html" class="sb-item active">🔗 Fontes & APIs</a>
+  <div class="sb-live"><div class="live-dot"></div><div class="live-info"><div class="live-status">Ao vivo</div><div class="live-ts" id="sidebar-ts">—</div></div></div>
+</nav>
+<main class="content">
+  <header class="topbar">
+    <div class="tb-left"><h1 class="page-title">Fontes & APIs <span>— Referência Técnica</span></h1></div>
+    <div class="tb-right"><div class="tb-ts" id="topbar-ts">—</div></div>
+  </header>
+
+  <!-- Pipeline visual -->
+  <div class="card">
+    <div class="card-header"><div class="card-title">Arquitetura de Coleta Automática</div></div>
+    <div class="pipeline" id="pipeline"></div>
+  </div>
+
+  <!-- Sources cards -->
+  <div class="sources-grid" id="sources-grid"></div>
+
+  <!-- Code snippets -->
+  <div class="card">
+    <div class="card-header"><div class="card-title">Exemplos de Código — Coleta de Dados</div></div>
+    <div class="code-tabs">
+      <button class="tab active" onclick="showCode('fred')">FRED API</button>
+      <button class="tab" onclick="showCode('ecb')">ECB SDW</button>
+      <button class="tab" onclick="showCode('yf')">Yahoo Finance</button>
+      <button class="tab" onclick="showCode('bis')">BIS</button>
+      <button class="tab" onclick="showCode('gh')">GitHub Actions</button>
+    </div>
+    <div id="code-block"></div>
+  </div>
+
+  <footer class="footer"><div class="footer-sources" id="footer-sources"></div></footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/components.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+  initPage('src');
+  renderPipeline('pipeline');
+  renderSourcesGrid('sources-grid', SOURCES_DETAIL);
+  renderFooterSources('footer-sources', SOURCES_DATA);
+  showCode('fred');
+  startClock(['sidebar-ts','topbar-ts']);
+</script>
+<script src="assets/data_loader.js"></script>
+</body>
+</html>

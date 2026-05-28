@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liquidez Global — GLM</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar">
+  <div class="sb-logo"><div class="sb-logo-mark">GL</div><div class="sb-logo-text">Liquidity<span>Monitor</span></div></div>
+  <div class="sb-section">VISÃO GERAL</div>
+  <a href="index.html" class="sb-item">⬛ Dashboard</a>
+  <a href="global.html" class="sb-item active">🌐 Liquidez Global</a>
+  <div class="sb-section">BANCOS CENTRAIS</div>
+  <a href="balancesheets.html" class="sb-item">🏛 Balanços (GLI)</a>
+  <a href="monetary.html" class="sb-item">💶 M2 Global (G4)</a>
+  <a href="regimes.html" class="sb-item">🎚 Regimes de Política</a>
+  <div class="sb-section">CONDIÇÕES FINANCEIRAS</div>
+  <a href="credit.html" class="sb-item">📊 Crédito & Spreads</a>
+  <a href="rates.html" class="sb-item">📈 Taxas & Yield Curve</a>
+  <div class="sb-section">MERCADO</div>
+  <a href="market.html" class="sb-item">💹 Ativos & Proxy</a>
+  <a href="signals.html" class="sb-item">🔔 Sinais Macro <span class="sb-badge">3</span></a>
+  <div class="sb-section">SISTEMA</div>
+  <a href="sources.html" class="sb-item">🔗 Fontes & APIs</a>
+  <div class="sb-live"><div class="live-dot"></div><div class="live-info"><div class="live-status">Ao vivo</div><div class="live-ts" id="sidebar-ts">—</div></div></div>
+</nav>
+<main class="content">
+  <header class="topbar">
+    <div class="tb-left"><h1 class="page-title">Liquidez Global <span>— Totalizadores Mundiais</span></h1></div>
+    <div class="tb-right"><div class="tb-ts" id="topbar-ts">—</div></div>
+  </header>
+
+  <!-- 4 KPIs globais -->
+  <section class="hero-grid" id="hero-grid"></section>
+
+  <!-- GLI decomposição detalhada -->
+  <div class="two-col">
+    <div class="card span-2">
+      <div class="card-header">
+        <div class="card-title">GLI — Global Liquidity Index · Balanços de 7 Bancos Centrais em USD</div>
+        <div class="card-sub">Fed + BCE + PBoC + BoJ + BoE + SNB + RBA · Fed líquido = Balanço − TGA − RRP</div>
+      </div>
+      <div class="stack-bar large" id="gli-stack"></div>
+      <div class="table-head-lg">
+        <span></span><span>Banco Central</span><span>País / Região</span><span>Composição %</span><span style="text-align:right">Total USD</span><span style="text-align:right">Var. Mês</span><span style="text-align:right">Var. 12M</span><span>Política</span>
+      </div>
+      <div id="gli-rows-lg"></div>
+    </div>
+  </div>
+
+  <!-- M2 detalhado -->
+  <div class="two-col">
+    <div class="card span-2">
+      <div class="card-header">
+        <div class="card-title">M2 Global Agregado (G4) — Oferta Monetária em USD · Ponderado por PIB (IMF 2025)</div>
+        <div class="card-sub">EUA 44.2% · China 28.0% · Eurozona 21.6% · Japão 6.2% · Total G4: ~69.3T USD de PIB</div>
+      </div>
+      <div class="stack-bar large" id="m2-stack"></div>
+      <div class="table-head-lg">
+        <span></span><span>País / Bloco</span><span>Fonte</span><span>Peso PIB</span><span style="text-align:right">M2 (USD)</span><span style="text-align:right">M2 (Local)</span><span style="text-align:right">Var. a/a</span><span>Regime</span>
+      </div>
+      <div id="m2-rows-lg"></div>
+    </div>
+  </div>
+
+  <!-- Gráfico comparativo + BIS GLI -->
+  <div class="three-col">
+    <div class="card span-2">
+      <div class="card-header">
+        <div class="card-title">M2 Global · Comparativo Histórico por País (USD)</div>
+        <div class="tab-group">
+          <button class="tab active" onclick="switchTab(this,'1A')">1A</button>
+          <button class="tab" onclick="switchTab(this,'2A')">2A</button>
+          <button class="tab" onclick="switchTab(this,'5A')">5A</button>
+          <button class="tab" onclick="switchTab(this,'10A')">10A</button>
+        </div>
+      </div>
+      <div class="chart-wrap tall"><canvas id="m2-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">BIS Global Liquidity Indicators</div></div>
+      <div id="bis-block"></div>
+    </div>
+  </div>
+
+  <!-- Crédito global BIS por moeda -->
+  <div class="three-col">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Crédito Global em USD</div><div class="card-sub">Fora dos EUA · BIS</div></div>
+      <div class="big-stat green">$9.0T</div>
+      <div class="stat-detail">+7% a/a em Q3 2025 · Dólar fraco impulsionando</div>
+      <div class="chart-wrap mini"><canvas id="usd-cred-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Crédito Global em EUR</div><div class="card-sub">Fora da Eurozona · BIS</div></div>
+      <div class="big-stat teal">€3.8T</div>
+      <div class="stat-detail">+11% a/a em Q3 2025 · crescimento acelerando</div>
+      <div class="chart-wrap mini"><canvas id="eur-cred-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Crédito Global em JPY</div><div class="card-sub">Fora do Japão · BIS</div></div>
+      <div class="big-stat amber">¥52T</div>
+      <div class="stat-detail">−4% a/a em Q3 2025 · carry trade revertendo</div>
+      <div class="chart-wrap mini"><canvas id="jpy-cred-chart"></canvas></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-sources" id="footer-sources"></div>
+    <div class="footer-note">Dados simulados · fontes: BIS, FRED, ECB SDW, PBoC, BoJ</div>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/components.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+  initPage('global');
+  renderHero(document.getElementById('hero-grid'), HERO_DATA);
+  renderStackedBar('gli-stack', 'gli-rows-lg', BS_DATA, true);
+  renderStackedBar('m2-stack', 'm2-rows-lg', M2_DATA, true);
+  renderBISBlock('bis-block', BIS_DATA);
+  renderFooterSources('footer-sources', SOURCES_DATA);
+  renderMultiLineChart('m2-chart', M2_HISTORY_MULTI, ['EUA','China','Eurozona','Japão']);
+  renderMiniSparkline('usd-cred-chart', genSpark(9.0, 0.07, 24), '#448aff');
+  renderMiniSparkline('eur-cred-chart', genSpark(3.8, 0.11, 24), '#1de9b6');
+  renderMiniSparkline('jpy-cred-chart', genSpark(52, -0.04, 24), '#ffb300');
+  startClock(['sidebar-ts','topbar-ts']);
+</script>
+<script src="assets/data_loader.js"></script>
+</body>
+</html>

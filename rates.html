@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taxas & Yield Curve — GLM</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<nav class="sidebar">
+  <div class="sb-logo"><div class="sb-logo-mark">GL</div><div class="sb-logo-text">Liquidity<span>Monitor</span></div></div>
+  <div class="sb-section">VISÃO GERAL</div>
+  <a href="index.html" class="sb-item">⬛ Dashboard</a>
+  <a href="global.html" class="sb-item">🌐 Liquidez Global</a>
+  <div class="sb-section">BANCOS CENTRAIS</div>
+  <a href="balancesheets.html" class="sb-item">🏛 Balanços (GLI)</a>
+  <a href="monetary.html" class="sb-item">💶 M2 Global (G4)</a>
+  <a href="regimes.html" class="sb-item">🎚 Regimes de Política</a>
+  <div class="sb-section">CONDIÇÕES FINANCEIRAS</div>
+  <a href="credit.html" class="sb-item">📊 Crédito & Spreads</a>
+  <a href="rates.html" class="sb-item active">📈 Taxas & Yield Curve</a>
+  <div class="sb-section">MERCADO</div>
+  <a href="market.html" class="sb-item">💹 Ativos & Proxy</a>
+  <a href="signals.html" class="sb-item">🔔 Sinais Macro <span class="sb-badge">3</span></a>
+  <div class="sb-section">SISTEMA</div>
+  <a href="sources.html" class="sb-item">🔗 Fontes & APIs</a>
+  <div class="sb-live"><div class="live-dot"></div><div class="live-info"><div class="live-status">Ao vivo</div><div class="live-ts" id="sidebar-ts">—</div></div></div>
+</nav>
+<main class="content">
+  <header class="topbar">
+    <div class="tb-left"><h1 class="page-title">Taxas & Yield Curve <span>— Condições de Crédito Global</span></h1></div>
+    <div class="tb-right"><div class="tb-ts" id="topbar-ts">—</div></div>
+  </header>
+
+  <!-- Yield curve cells -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Yield Curve — Treasuries EUA (US Treasury · atualização diária)</div>
+      <div class="card-sub" id="curve-status"></div>
+    </div>
+    <div class="yc-grid-large" id="yc-large"></div>
+    <div class="chart-wrap"><canvas id="yc-chart"></canvas></div>
+  </div>
+
+  <!-- Taxas dos BCs + interbancárias -->
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Taxas Oficiais dos Bancos Centrais</div></div>
+      <div id="official-rates"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Taxas de Mercado — EUA (FRED · diário)</div></div>
+      <div id="market-rates"></div>
+    </div>
+  </div>
+
+  <!-- RRP + TGA -->
+  <div class="three-col">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Reverse Repo (RRP)</div><div class="card-sub">FRED: RRPONTSYD</div></div>
+      <div class="big-stat blue">$84B</div>
+      <div class="stat-detail">▼ 94% em 12 meses · reservas excedentes drenadas</div>
+      <div class="chart-wrap mini"><canvas id="rrp-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Treasury General Account (TGA)</div><div class="card-sub">FRED: WDTGAL</div></div>
+      <div class="big-stat amber">$736B</div>
+      <div class="stat-detail">Saldo do Tesouro no Fed · reduz Net Liquidity</div>
+      <div class="chart-wrap mini"><canvas id="tga-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">SOFR / EFFR Spread</div><div class="card-sub">FRED: SOFR · EFFR</div></div>
+      <div class="big-stat teal">+2bps</div>
+      <div class="stat-detail">Diferença entre SOFR e Fed Funds efetivo</div>
+      <div class="chart-wrap mini"><canvas id="sofr-chart"></canvas></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-sources" id="footer-sources"></div>
+    <div class="footer-note">Fontes: US Treasury · FRED (SOFR, EFFR, RRPONTSYD, WDTGAL) · ECB SDW</div>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/components.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+  initPage('rates');
+  renderYieldCurveLarge('yc-large', 'curve-status', YC_DATA);
+  renderYieldCurveChart('yc-chart', YC_DATA);
+  renderOfficialRates('official-rates', OFFICIAL_RATES);
+  renderMarketRates('market-rates', MARKET_RATES);
+  renderMiniSparkline('rrp-chart', genSpark(1400,-0.94,24,true), '#448aff');
+  renderMiniSparkline('tga-chart', genSpark(736, 0.02, 24), '#ffb300');
+  renderMiniSparkline('sofr-chart', genSpark(2, 0, 24), '#1de9b6');
+  renderFooterSources('footer-sources', SOURCES_DATA);
+  startClock(['sidebar-ts','topbar-ts']);
+</script>
+<script src="assets/data_loader.js"></script>
+</body>
+</html>
